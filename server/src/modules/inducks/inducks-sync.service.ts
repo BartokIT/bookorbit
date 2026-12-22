@@ -108,7 +108,7 @@ export class InducksSyncService {
   @SystemCron(CronExpression.EVERY_DAY_AT_5AM)
   async scheduledSync(): Promise<void> {
     if (!this.moduleRef) return;
-    const { ProviderConfigService } = await import('../metadata-preferences/provider-config.service');
+    const { ProviderConfigService } = await import('../metadata-preferences/provider-config.service.js');
     const providerConfig = this.moduleRef.get(ProviderConfigService, { strict: false });
     if (!providerConfig) return;
     const config = await providerConfig.getConfig();
