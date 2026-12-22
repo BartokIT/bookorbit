@@ -309,6 +309,7 @@ const providerIds = computed<ProviderIds>(() => ({
   librofm: passthroughMetadata.value.librofmId ?? null,
   kobo: passthroughMetadata.value.koboId ?? null,
   comicvine: passthroughMetadata.value.comicvineId ?? null,
+  inducks: passthroughMetadata.value.inducksId ?? null,
   ranobedb: passthroughMetadata.value.ranobedbId ?? null,
   lubimyczytac: passthroughMetadata.value.lubimyczytacId ?? null,
   aladin: passthroughMetadata.value.aladinId ?? null,

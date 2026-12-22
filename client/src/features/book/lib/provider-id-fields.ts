@@ -12,6 +12,7 @@ export const PROVIDER_ID_FIELDS = [
   { provider: MetadataProviderKey.LIBROFM, field: 'librofmId', label: 'Libro.fm' },
   { provider: MetadataProviderKey.KOBO, field: 'koboId', label: 'Kobo' },
   { provider: MetadataProviderKey.COMICVINE, field: 'comicvineId', label: 'ComicVine' },
+  { provider: MetadataProviderKey.INDUCKS, field: 'inducksId', label: 'Inducks' },
   { provider: MetadataProviderKey.RANOBEDB, field: 'ranobedbId', label: 'RanobeDB' },
   { provider: MetadataProviderKey.LUBIMYCZYTAC, field: 'lubimyczytacId', label: 'LubimyCzytac' },
   { provider: MetadataProviderKey.ALADIN, field: 'aladinId', label: 'Aladin' },

@@ -69,6 +69,7 @@ const ROOT_FIELDS = [
   'librofmId',
   'koboId',
   'comicvineId',
+  'inducksId',
   'ranobedbId',
   'lubimyczytacId',
   'aladinId',
@@ -223,6 +224,7 @@ export function useMetadataEditor() {
     librofmId: null as string | null,
     koboId: null as string | null,
     comicvineId: null as string | null,
+    inducksId: null as string | null,
     ranobedbId: null as string | null,
     lubimyczytacId: null as string | null,
     aladinId: null as string | null,
@@ -326,6 +328,7 @@ export function useMetadataEditor() {
     form.librofmId = book.providerIds.librofm ?? null
     form.koboId = book.providerIds.kobo ?? null
     form.comicvineId = book.providerIds.comicvine ?? null
+    form.inducksId = book.providerIds.inducks ?? null
     form.ranobedbId = book.providerIds.ranobedb ?? null
     form.lubimyczytacId = book.providerIds.lubimyczytac ?? null
     form.aladinId = book.providerIds.aladin ?? null

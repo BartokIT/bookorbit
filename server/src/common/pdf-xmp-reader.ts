@@ -30,6 +30,7 @@ export interface XmpParsed {
   hardcoverId: string | null;
   hardcoverEditionId: string | null;
   openLibraryId: string | null;
+  inducksId: string | null;
   ranobedbId: string | null;
   koboId: string | null;
   lubimyczytacId: string | null;
@@ -206,6 +207,7 @@ export function parseXmp(xmpXml: string): XmpParsed | null {
     hardcoverId: str(merged[`${px}:hardcoverId`]),
     hardcoverEditionId: str(merged[`${px}:hardcoverEditionId`]),
     openLibraryId: str(merged[`${px}:openLibraryId`]),
+    inducksId: str(merged[`${px}:inducksId`]),
     ranobedbId: str(merged[`${px}:ranobedbId`]),
     koboId: str(merged[`${px}:koboId`]),
     lubimyczytacId: str(merged[`${px}:lubimyczytacId`]),

@@ -12,6 +12,7 @@ const PROVIDER_ICON_PATHS = {
   audible: `${PROVIDER_ICON_BASE_PATH}/audible.svg`,
   librofm: `${PROVIDER_ICON_BASE_PATH}/librofm.svg`,
   kobo: `${PROVIDER_ICON_BASE_PATH}/kobo.svg`,
+  inducks: `${PROVIDER_ICON_BASE_PATH}/inducks.svg`,
   ranobedb: `${PROVIDER_ICON_BASE_PATH}/ranobedb.svg`,
   lubimyczytac: `${PROVIDER_ICON_BASE_PATH}/lubimyczytac.svg`,
   aladin: `${PROVIDER_ICON_BASE_PATH}/aladin.svg`,

@@ -54,6 +54,7 @@ export const BOOK_MERGE_FIELD_SPECS: Record<BookMergeField, FieldSpec> = {
   librofmId: { columns: ['librofmId'], locks: ['librofmId'], followsAudio: true },
   koboId: { columns: ['koboId'], locks: ['koboId'] },
   comicvineId: { columns: ['comicvineId'], locks: ['comicvineId'] },
+  inducksId: { columns: ['inducksId'], locks: ['inducksId'] },
   ranobedbId: { columns: ['ranobedbId'], locks: ['ranobedbId'] },
   lubimyczytacId: { columns: ['lubimyczytacId'], locks: ['lubimyczytacId'] },
   aladinId: { columns: ['aladinId'], locks: ['aladinId'] },

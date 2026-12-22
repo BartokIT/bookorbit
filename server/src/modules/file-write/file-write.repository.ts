@@ -319,6 +319,7 @@ export class FileWriteRepository {
       ranobedbId: meta.ranobedbId,
       koboId: meta.koboId,
       comicvineId: meta.comicvineId,
+      inducksId: meta.inducksId,
       lubimyczytacId: meta.lubimyczytacId,
       aladinId: meta.aladinId,
       itunesId: meta.itunesId,

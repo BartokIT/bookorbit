@@ -26,6 +26,7 @@ export function hasOpfMetadata(metadata: ParsedOpf): boolean {
     metadata.hardcoverId !== null ||
     metadata.hardcoverEditionId !== null ||
     metadata.openLibraryId !== null ||
+    metadata.inducksId !== null ||
     metadata.ranobedbId !== null ||
     metadata.koboId !== null ||
     metadata.lubimyczytacId !== null ||
@@ -62,6 +63,7 @@ export function mapOpfMetadata(metadata: ParsedOpf, cover: Buffer | null): Parse
     hardcoverId: metadata.hardcoverId,
     hardcoverEditionId: metadata.hardcoverEditionId,
     openLibraryId: metadata.openLibraryId,
+    inducksId: metadata.inducksId,
     ranobedbId: metadata.ranobedbId,
     koboId: metadata.koboId,
     lubimyczytacId: metadata.lubimyczytacId,

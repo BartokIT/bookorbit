@@ -451,6 +451,7 @@ export class BookMetadataFetchOrchestratorService implements OnApplicationBootst
     if (filteredProviderIds[MetadataProviderKey.LIBROFM]) scalarFields.librofmId = filteredProviderIds[MetadataProviderKey.LIBROFM];
     if (filteredProviderIds[MetadataProviderKey.KOBO]) scalarFields.koboId = filteredProviderIds[MetadataProviderKey.KOBO];
     if (filteredProviderIds[MetadataProviderKey.COMICVINE]) scalarFields.comicvineId = filteredProviderIds[MetadataProviderKey.COMICVINE];
+    if (filteredProviderIds[MetadataProviderKey.INDUCKS]) scalarFields.inducksId = filteredProviderIds[MetadataProviderKey.INDUCKS];
     if (filteredProviderIds[MetadataProviderKey.RANOBEDB]) scalarFields.ranobedbId = filteredProviderIds[MetadataProviderKey.RANOBEDB];
     if (filteredProviderIds[MetadataProviderKey.LUBIMYCZYTAC]) scalarFields.lubimyczytacId = filteredProviderIds[MetadataProviderKey.LUBIMYCZYTAC];
     if (filteredProviderIds[MetadataProviderKey.ALADIN]) scalarFields.aladinId = filteredProviderIds[MetadataProviderKey.ALADIN];
@@ -589,6 +590,7 @@ export class BookMetadataFetchOrchestratorService implements OnApplicationBootst
     librofmId?: string | null;
     koboId?: string | null;
     comicvineId?: string | null;
+    inducksId?: string | null;
     ranobedbId?: string | null;
     lubimyczytacId?: string | null;
     aladinId?: string | null;
@@ -604,6 +606,7 @@ export class BookMetadataFetchOrchestratorService implements OnApplicationBootst
     if (meta.librofmId) ids[MetadataProviderKey.LIBROFM] = meta.librofmId;
     if (meta.koboId) ids[MetadataProviderKey.KOBO] = meta.koboId;
     if (meta.comicvineId) ids[MetadataProviderKey.COMICVINE] = meta.comicvineId;
+    if (meta.inducksId) ids[MetadataProviderKey.INDUCKS] = meta.inducksId;
     if (meta.ranobedbId) ids[MetadataProviderKey.RANOBEDB] = meta.ranobedbId;
     if (meta.lubimyczytacId) ids[MetadataProviderKey.LUBIMYCZYTAC] = meta.lubimyczytacId;
     if (meta.aladinId) ids[MetadataProviderKey.ALADIN] = meta.aladinId;

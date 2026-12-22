@@ -47,6 +47,7 @@ const CUSTOM_INFO_FIELDS = [
   'hardcoverId',
   'hardcoverEditionId',
   'openLibraryId',
+  'inducksId',
   'ranobedbId',
   'koboId',
   'lubimyczytacId',

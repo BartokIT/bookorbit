@@ -38,6 +38,7 @@ export class PdfFormatExtractor implements FormatExtractor {
       hardcoverId: pdf.hardcoverId,
       hardcoverEditionId: pdf.hardcoverEditionId,
       openLibraryId: pdf.openLibraryId,
+      inducksId: pdf.inducksId,
       ranobedbId: pdf.ranobedbId,
       koboId: pdf.koboId,
       lubimyczytacId: pdf.lubimyczytacId,

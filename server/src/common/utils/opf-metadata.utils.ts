@@ -15,6 +15,7 @@ type OpfProviderIdField = Extract<
   | 'hardcoverId'
   | 'hardcoverEditionId'
   | 'openLibraryId'
+  | 'inducksId'
   | 'ranobedbId'
   | 'koboId'
   | 'lubimyczytacId'
@@ -53,6 +54,7 @@ const PROVIDERS: Record<OpfProviderIdField, ProviderNames> = {
   hardcoverId: named('hardcover'),
   hardcoverEditionId: named('hardcover_edition', 'hardcover-edition', 'hardcoveredition'),
   openLibraryId: named('openlibrary'),
+  inducksId: named('inducks'),
   ranobedbId: named('ranobedb'),
   koboId: named('kobo'),
   lubimyczytacId: named('lubimyczytac'),

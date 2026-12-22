@@ -29,7 +29,14 @@ export function createBookWriteFieldMask(): Set<BookWritePayloadKey> {
  * count nor the rating, and earlier versions skipped the ISBN, the tags and the ComicVine id. An empty
  * one is therefore no sign that somebody cleared it.
  */
-export const COMIC_FIELDS_SCANS_MISS = ['pageCount', 'rating', 'isbn13', 'tags', 'comicvineId'] as const satisfies readonly BookWritePayloadKey[];
+export const COMIC_FIELDS_SCANS_MISS = [
+  'pageCount',
+  'rating',
+  'isbn13',
+  'tags',
+  'comicvineId',
+  'inducksId',
+] as const satisfies readonly BookWritePayloadKey[];
 
 export const COMIC_INFO_PROVIDER_ID_KEYS = [
   'goodreadsId',
@@ -39,6 +46,7 @@ export const COMIC_INFO_PROVIDER_ID_KEYS = [
   'openLibraryId',
   'koboId',
   'comicvineId',
+  'inducksId',
 ] as const satisfies readonly BookWritePayloadKey[];
 
 export const COMIC_INFO_MANAGED_NOTES_KEYS = [
@@ -55,6 +63,7 @@ export const COMIC_INFO_MANAGED_NOTES_KEYS = [
   'lubimyczytacId',
   'aladinId',
   'comicvineId',
+  'inducksId',
 ] as const satisfies readonly BookWritePayloadKey[];
 
 type ComicInfoProviderKey = (typeof COMIC_INFO_PROVIDER_ID_KEYS)[number];
@@ -67,6 +76,7 @@ export const COMIC_INFO_PROVIDER_WEB_URL_BUILDERS: Record<ComicInfoProviderKey, 
   openLibraryId: (id: string) => `https://openlibrary.org/works/${id}`,
   koboId: (id: string) => `https://www.kobo.com/us/en/ebook/${id}`,
   comicvineId: (id: string) => `https://comicvine.gamespot.com/-/4000-${id}/`,
+  inducksId: (id: string) => `https://inducks.org/issue.php?c=${encodeURIComponent(id)}`,
 };
 
 export const EPUB_PROVIDER_IDENTIFIER_SCHEMES = {
@@ -76,6 +86,7 @@ export const EPUB_PROVIDER_IDENTIFIER_SCHEMES = {
   hardcoverEditionId: 'HARDCOVER_EDITION',
   googleBooksId: 'GOOGLE',
   openLibraryId: 'OPENLIBRARY',
+  inducksId: 'INDUCKS',
   ranobedbId: 'RANOBEDB',
   koboId: 'KOBO',
   lubimyczytacId: 'LUBIMYCZYTAC',

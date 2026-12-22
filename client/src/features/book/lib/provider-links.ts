@@ -106,6 +106,12 @@ const PROVIDER_LINK_DEFINITIONS: readonly ProviderLinkDefinition[] = [
     fallback: 'CV',
   },
   {
+    key: MetadataProviderKey.INDUCKS,
+    label: 'Inducks',
+    url: (id) => `https://inducks.org/issue.php?c=${encoded(id)}`,
+    fallback: 'IN',
+  },
+  {
     key: MetadataProviderKey.RANOBEDB,
     label: 'RanobeDB',
     url: (id) => `https://ranobedb.org/book/${encoded(id)}`,

@@ -2689,10 +2689,19 @@
           "coverResolution": "Risoluzione della copertina",
           "country": "Paese",
           "language": "Lingua",
+          "characterLanguage": "Lingua nomi personaggi",
           "ttbKey": "Chiave TTB"
         },
         "helpers": {
           "googleApiKey": "Chiave Google Books API da Google Cloud."
+        },
+        "inducks": {
+          "syncNow": "Sincronizza indice ora",
+          "syncing": "Sincronizzazione...",
+          "notSynced": "L'indice locale Inducks non è ancora stato scaricato.",
+          "syncInProgress": "Download e indicizzazione del dump giornaliero Inducks in corso...",
+          "syncFailed": "L'ultima sincronizzazione dell'indice Inducks non è riuscita.",
+          "ready": "Indice locale pronto: {publications} collane, {issues} albi."
         },
         "hints": {
           "google": "Ampia copertura dall'indice dei libri di Google. Google Books ora richiede una chiave API prima che questo provider possa essere abilitato.",
@@ -2706,6 +2715,7 @@
           "audnexus": "Metadati degli audiolibri gestiti dalla comunità. Nessuna configurazione richiesta.",
           "librofm": "Metadati del catalogo audiolibro senza DRM. Utilizza un endpoint Libro.fm non documentato ed è disabilitato per impostazione predefinita.",
           "comicvine": "Metadati dei fumetti da ComicVine. È richiesta una chiave API gratuita da comicvine.gamespot.com.",
+          "inducks": "Metadati di fumetti Disney (Topolino e pubblicazioni Disney di tutto il mondo) indicizzati localmente dal dump giornaliero Inducks ISV.",
           "ranobedb": "Metadati delle light novel giapponesi da RanobeDB. Nessuna configurazione richiesta.",
           "lubimyczytac": "Catalogo dei libri polacchi (lubimyczytac.pl). Raschia le pagine dei libri pubblici. Nessuna configurazione richiesta.",
           "aladin": "Metadati del libro coreano da Aladin (알라딘). È necessaria una chiave TTB di aladin.co.kr."
@@ -8557,6 +8567,7 @@
             "audible": "ID sonoro",
             "librofm": "Libro.fm ISBN",
             "comicvine": "ComicVine ID",
+            "inducks": "Inducks ID",
             "ranobedb": "RanobeDB ID",
             "kobo": "Kobo ID",
             "lubimyczytac": "LubimyCzytac ID",

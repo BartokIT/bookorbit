@@ -135,6 +135,11 @@ export class BookMergeFieldOverridesDto implements Partial<Record<BookMergeField
   @IsOptional()
   @IsInt()
   @Min(1)
+  inducksId?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
   ranobedbId?: number;
 
   @IsOptional()

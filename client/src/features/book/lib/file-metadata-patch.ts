@@ -25,6 +25,7 @@ const FILE_METADATA_PATCH_FIELDS = [
   'librofmId',
   'koboId',
   'comicvineId',
+  'inducksId',
   'ranobedbId',
   'lubimyczytacId',
   'aladinId',

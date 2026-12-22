@@ -40,6 +40,7 @@ export class Fb2FormatExtractor implements FormatExtractor {
       hardcoverId: custom.hardcoverId ?? null,
       hardcoverEditionId: custom.hardcoverEditionId ?? null,
       openLibraryId: custom.openLibraryId ?? null,
+      inducksId: custom.inducksId ?? null,
       ranobedbId: custom.ranobedbId ?? null,
       koboId: custom.koboId ?? null,
       lubimyczytacId: custom.lubimyczytacId ?? null,

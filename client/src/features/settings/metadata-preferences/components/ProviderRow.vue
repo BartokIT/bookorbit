@@ -193,6 +193,8 @@ function handleExpandToggle() {
           </div>
         </div>
 
+        <slot name="extra" />
+
         <div v-if="testable" class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Button type="button" variant="outline" size="sm" :disabled="testing" @click="handleTest">
             <Loader2 v-if="testing" :size="13" class="animate-spin" aria-hidden="true" />

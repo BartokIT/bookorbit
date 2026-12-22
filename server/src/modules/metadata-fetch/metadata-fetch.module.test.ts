@@ -18,6 +18,7 @@ import { AudnexusProvider } from './providers/audnexus/audnexus.provider';
 import { LibroFmProvider } from './providers/librofm/librofm.provider';
 import { HardcoverProvider } from './providers/hardcover/hardcover.provider';
 import { ComicVineProvider } from './providers/comicvine/comicvine.provider';
+import { InducksProvider } from './providers/inducks/inducks.provider';
 import { KoboProvider } from './providers/kobo/kobo.provider';
 import { RanobeDbProvider } from './providers/ranobedb/ranobedb.provider';
 
@@ -37,6 +38,7 @@ describe('MetadataFetchModule', () => {
         LibroFmProvider,
         HardcoverProvider,
         ComicVineProvider,
+        InducksProvider,
         RanobeDbProvider,
         KoboProvider,
         ProviderRegistry,
@@ -63,6 +65,7 @@ describe('MetadataFetchModule', () => {
       LibroFmProvider,
       HardcoverProvider,
       ComicVineProvider,
+      InducksProvider,
       RanobeDbProvider,
       KoboProvider,
     ]);

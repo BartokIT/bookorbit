@@ -26,6 +26,7 @@ export const IDENTIFIER_INPUT_KIND_BY_FIELD = {
   librofmId: "provider-id",
   koboId: "provider-id",
   comicvineId: "provider-id",
+  inducksId: "provider-id",
   ranobedbId: "provider-id",
   lubimyczytacId: "provider-id",
   aladinId: "provider-id",

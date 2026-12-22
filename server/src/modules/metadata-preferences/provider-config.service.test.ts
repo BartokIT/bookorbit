@@ -80,6 +80,7 @@ describe('ProviderConfigService', () => {
       audnexus: { enabled: false },
       librofm: { enabled: false },
       comicvine: { enabled: false, apiKey: '' },
+      inducks: { enabled: false, characterLanguage: 'it' },
       ranobedb: { enabled: false },
       kobo: { enabled: false, country: 'us', language: 'en' },
     });
@@ -373,6 +374,7 @@ describe('ProviderConfigService', () => {
       audnexus: { enabled: false },
       librofm: { enabled: false },
       comicvine: { enabled: false, apiKey: '' },
+      inducks: { enabled: false, characterLanguage: 'it' },
       ranobedb: { enabled: false },
       kobo: { enabled: false, country: 'us', language: 'en' },
     });
@@ -388,6 +390,7 @@ describe('ProviderConfigService', () => {
       MetadataProviderKey.AUDNEXUS,
       MetadataProviderKey.LIBROFM,
       MetadataProviderKey.COMICVINE,
+      MetadataProviderKey.INDUCKS,
       MetadataProviderKey.RANOBEDB,
       MetadataProviderKey.KOBO,
       MetadataProviderKey.LUBIMYCZYTAC,
@@ -484,6 +487,7 @@ describe('ProviderConfigService', () => {
       audnexus: { enabled: false },
       librofm: { enabled: false },
       comicvine: { enabled: false, apiKey: '' },
+      inducks: { enabled: false, characterLanguage: 'it' },
       ranobedb: { enabled: false },
       kobo: { enabled: false, country: 'us', language: 'en' },
     });
@@ -601,6 +605,60 @@ describe('ProviderConfigService', () => {
     const requestUrl = fetchMock.mock.calls[0]?.[0];
     expect(requestUrl).toBeInstanceOf(URL);
     expect((requestUrl as URL).hostname).toBe('www.amazon.com');
+  });
+
+  it('reports Inducks index counts when testing Inducks provider', async () => {
+    const inducksSync = {
+      getStatus: vi.fn().mockResolvedValue({
+        status: 'ready',
+        inProgress: false,
+        lastSyncedAt: '2026-04-01T05:00:00.000Z',
+        lastAttemptAt: '2026-04-01T05:00:00.000Z',
+        lastError: null,
+        publicationCount: 18000,
+        issueCount: 165000,
+        characterCount: 42000,
+        sourceUrl: 'https://inducks.org/inducks/isv.tgz',
+      }),
+      triggerSync: vi.fn(),
+    };
+    service = new ProviderConfigService(db as never, undefined, undefined, inducksSync as never);
+
+    const result = await service.testProvider(MetadataProviderKey.INDUCKS, {});
+
+    expect(result).toEqual({
+      key: MetadataProviderKey.INDUCKS,
+      ok: true,
+      status: 'success',
+      message: 'Local Inducks index ready (18,000 publications, 165,000 issues).',
+    });
+  });
+
+  it('returns warning when Inducks local index has not been synced yet', async () => {
+    const inducksSync = {
+      getStatus: vi.fn().mockResolvedValue({
+        status: 'idle',
+        lastSyncedAt: null,
+        sourceLastModified: null,
+        publicationCount: 0,
+        issueCount: 0,
+        characterCount: 0,
+        durationMs: null,
+        lastError: null,
+      }),
+      triggerSync: vi.fn(),
+    };
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
+    service = new ProviderConfigService(db as never, undefined, undefined, inducksSync as never);
+
+    const result = await service.testProvider(MetadataProviderKey.INDUCKS, {});
+
+    expect(result).toEqual({
+      key: MetadataProviderKey.INDUCKS,
+      ok: true,
+      status: 'warning',
+      message: 'Inducks ISV dump is reachable. Run Sync now to build the local index.',
+    });
   });
 
   it('rejects unsupported provider test requests', async () => {

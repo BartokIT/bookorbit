@@ -19,6 +19,7 @@ const PROVIDER_ID_LOCK_FIELDS_BY_PROVIDER: Partial<Record<MetadataProviderKey, B
   [MetadataProviderKey.LIBROFM]: 'librofmId',
   [MetadataProviderKey.KOBO]: 'koboId',
   [MetadataProviderKey.COMICVINE]: 'comicvineId',
+  [MetadataProviderKey.INDUCKS]: 'inducksId',
   [MetadataProviderKey.RANOBEDB]: 'ranobedbId',
   [MetadataProviderKey.LUBIMYCZYTAC]: 'lubimyczytacId',
   [MetadataProviderKey.ALADIN]: 'aladinId',
@@ -274,6 +275,7 @@ export class BookMetadataLockService {
     this.copyUpdateField(filteredDto, dto, 'librofmId', 'librofmId', lockedSet, skippedFields);
     this.copyUpdateField(filteredDto, dto, 'koboId', 'koboId', lockedSet, skippedFields);
     this.copyUpdateField(filteredDto, dto, 'comicvineId', 'comicvineId', lockedSet, skippedFields);
+    this.copyUpdateField(filteredDto, dto, 'inducksId', 'inducksId', lockedSet, skippedFields);
     this.copyUpdateField(filteredDto, dto, 'ranobedbId', 'ranobedbId', lockedSet, skippedFields);
     this.copyUpdateField(filteredDto, dto, 'lubimyczytacId', 'lubimyczytacId', lockedSet, skippedFields);
     this.copyUpdateField(filteredDto, dto, 'aladinId', 'aladinId', lockedSet, skippedFields);
@@ -449,6 +451,7 @@ export class BookMetadataLockService {
     this.addFieldIfPresent(fields, dto, 'librofmId', 'librofmId');
     this.addFieldIfPresent(fields, dto, 'koboId', 'koboId');
     this.addFieldIfPresent(fields, dto, 'comicvineId', 'comicvineId');
+    this.addFieldIfPresent(fields, dto, 'inducksId', 'inducksId');
     this.addFieldIfPresent(fields, dto, 'ranobedbId', 'ranobedbId');
     this.addFieldIfPresent(fields, dto, 'lubimyczytacId', 'lubimyczytacId');
     this.addFieldIfPresent(fields, dto, 'aladinId', 'aladinId');

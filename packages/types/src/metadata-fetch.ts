@@ -20,6 +20,7 @@ export const MetadataProviderKey = {
   AUDNEXUS: "audnexus",
   LIBROFM: "librofm",
   COMICVINE: "comicvine",
+  INDUCKS: "inducks",
   RANOBEDB: "ranobedb",
   KOBO: "kobo",
   LUBIMYCZYTAC: "lubimyczytac",
@@ -102,6 +103,7 @@ export const BUILT_IN_METADATA_PROVIDER_LABELS: Record<BuiltInMetadataProviderKe
   audnexus: "AudNexus",
   librofm: "Libro.fm",
   comicvine: "ComicVine",
+  inducks: "Inducks",
   ranobedb: "RanobeDB",
   kobo: "Kobo",
 };

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { BookImage, BookOpen, Headphones, Loader2, RotateCcw, Save, Search } from '@lucide/vue'
+import { BookImage, BookOpen, Headphones, Loader2, RefreshCw, RotateCcw, Save, Search } from '@lucide/vue'
 import { MetadataProviderKey } from '@bookorbit/types'
 import type {
   BuiltInMetadataProviderKey,
@@ -16,6 +16,7 @@ import { formatList } from '@/i18n/formatters'
 import { stripBearerPrefix } from '../lib/provider-token'
 import { PROVIDER_GROUP_ORDER } from '../lib/provider-rows'
 import type { ProviderChipView, ProviderDraftEntry, ProviderGroupId, ProviderRowDef } from '../lib/provider-rows'
+import { useInducksSync } from '../composables/useInducksSync'
 import { useProviderRows } from '../composables/useProviderRows'
 import ProviderRow from './ProviderRow.vue'
 
@@ -44,9 +45,15 @@ const GROUP_ICONS: Record<ProviderGroupId, typeof BookOpen> = {
   comics: BookImage,
 }
 
-const TESTABLE_PROVIDERS: BuiltInMetadataProviderKey[] = [MetadataProviderKey.AMAZON, MetadataProviderKey.HARDCOVER]
+const TESTABLE_PROVIDERS: BuiltInMetadataProviderKey[] = [MetadataProviderKey.AMAZON, MetadataProviderKey.HARDCOVER, MetadataProviderKey.INDUCKS]
 
 const rows = useProviderRows()
+const {
+  status: inducksSyncStatus,
+  triggering: inducksSyncTriggering,
+  fetchStatus: fetchInducksStatus,
+  triggerSync: triggerInducksSync,
+} = useInducksSync()
 const draft = ref<ProviderConfigurations | null>(null)
 const expandedKeys = ref(new Set<string>())
 const search = ref('')
@@ -230,6 +237,29 @@ const dirtyNames = computed(() => formatList(dirtyRows.value.map((row) => row.la
 
 /* ── Actions ────────────────────────────────────────────────────── */
 
+const inducksSyncBusy = computed(() => inducksSyncTriggering.value || inducksSyncStatus.value?.status === 'syncing')
+
+const inducksSyncSummary = computed(() => {
+  const s = inducksSyncStatus.value
+  if (!s || (s.status === 'idle' && s.issueCount === 0)) {
+    return t('settings.metadata.providers.inducks.notSynced')
+  }
+  if (s.status === 'syncing') {
+    return t('settings.metadata.providers.inducks.syncInProgress')
+  }
+  if (s.status === 'error') {
+    return t('settings.metadata.providers.inducks.syncFailed')
+  }
+  return t('settings.metadata.providers.inducks.ready', {
+    publications: s.publicationCount.toLocaleString(),
+    issues: s.issueCount.toLocaleString(),
+  })
+})
+
+function handleInducksSync() {
+  void triggerInducksSync(true)
+}
+
 function isExpanded(row: ProviderRowDef): boolean {
   return expandedKeys.value.has(row.key)
 }
@@ -239,6 +269,9 @@ function setExpanded(row: ProviderRowDef, expanded: boolean) {
   if (expanded) next.add(row.key)
   else next.delete(row.key)
   expandedKeys.value = next
+  if (expanded && row.key === MetadataProviderKey.INDUCKS) {
+    void fetchInducksStatus()
+  }
 }
 
 function toggleProvider(row: ProviderRowDef) {
@@ -355,7 +388,23 @@ function clearFilters() {
             @test="testProvider(row)"
             @update:expanded="setExpanded(row, $event)"
             @update:field="updateField(row, $event)"
-          />
+          >
+            <template v-if="row.key === 'inducks'" #extra>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-border bg-background/70 px-3 py-2 text-xs">
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium text-foreground">{{ inducksSyncSummary }}</p>
+                  <p v-if="inducksSyncStatus?.lastError" class="mt-0.5 text-destructive">{{ inducksSyncStatus.lastError }}</p>
+                </div>
+                <Button type="button" variant="outline" size="sm" :disabled="inducksSyncBusy" @click="handleInducksSync">
+                  <Loader2 v-if="inducksSyncBusy" :size="13" class="animate-spin" aria-hidden="true" />
+                  <RefreshCw v-else :size="13" aria-hidden="true" />
+                  <span>{{
+                    inducksSyncBusy ? t('settings.metadata.providers.inducks.syncing') : t('settings.metadata.providers.inducks.syncNow')
+                  }}</span>
+                </Button>
+              </div>
+            </template>
+          </ProviderRow>
         </template>
       </section>
 

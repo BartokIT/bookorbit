@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
+import { InducksModule } from '../inducks/inducks.module';
 import { SetupOverviewModule } from '../setup-overview/setup-overview.module';
 import { MetadataPreferencesSetupFlow } from './metadata-preferences.setup-flow';
 
@@ -11,7 +12,7 @@ import { ProviderConfigService } from './provider-config.service';
 import { ProviderLinkSettingsController } from './provider-link-settings.controller';
 
 @Module({
-  imports: [SetupOverviewModule, MetadataHttpProviderModule],
+  imports: [SetupOverviewModule, MetadataHttpProviderModule, forwardRef(() => InducksModule)],
   controllers: [MetadataPreferencesController, ProviderConfigController, ProviderLinkSettingsController],
   providers: [MetadataPreferencesSetupFlow, MetadataPreferencesService, MetadataPreferenceResolver, ProviderConfigService],
   exports: [MetadataPreferencesService, MetadataPreferenceResolver, ProviderConfigService],

@@ -29,6 +29,7 @@ export interface BookWritePayload {
   hardcoverId?: string | null;
   hardcoverEditionId?: string | null;
   openLibraryId?: string | null;
+  inducksId?: string | null;
   ranobedbId?: string | null;
   koboId?: string | null;
   lubimyczytacId?: string | null;

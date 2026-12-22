@@ -32,6 +32,7 @@ export const BOOK_METADATA_LOCK_FIELDS = [
   "librofmId",
   "koboId",
   "comicvineId",
+  "inducksId",
   "ranobedbId",
   "lubimyczytacId",
   "aladinId",

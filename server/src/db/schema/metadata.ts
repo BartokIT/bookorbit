@@ -116,6 +116,7 @@ export const bookMetadata = pgTable(
     audibleId: varchar('audible_id', { length: 20 }),
     librofmId: varchar('librofm_id', { length: 50 }),
     comicvineId: varchar('comicvine_id', { length: 50 }),
+    inducksId: varchar('inducks_id', { length: 50 }),
     ranobedbId: varchar('ranobedb_id', { length: 50 }),
     lubimyczytacId: text('lubimyczytac_id'),
     aladinId: varchar('aladin_id', { length: 20 }),

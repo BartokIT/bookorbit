@@ -20,6 +20,7 @@ export const PROVIDER_ID_MAX_LENGTHS = {
   librofmId: 50,
   koboId: 255,
   comicvineId: 50,
+  inducksId: 50,
   ranobedbId: 50,
   lubimyczytacId: 512,
   aladinId: 20,

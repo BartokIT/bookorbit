@@ -13,6 +13,8 @@ import { AudibleProvider } from './audible/audible.provider';
 import { AudnexusProvider } from './audnexus/audnexus.provider';
 import { ComicVineClient } from './comicvine/comicvine.client';
 import { ComicVineProvider } from './comicvine/comicvine.provider';
+import type { InducksRepository } from '../../inducks/inducks.repository';
+import { InducksProvider } from './inducks/inducks.provider';
 import { GoodreadsProvider } from './goodreads/goodreads.provider';
 import { GoogleProvider } from './google/google.provider';
 import { HardcoverClient } from './hardcover/hardcover.client';
@@ -45,13 +47,18 @@ const CONFIG: ProviderConfigurations = {
   audnexus: { enabled: true },
   librofm: { enabled: true },
   comicvine: { enabled: true, apiKey: 'comicvine-secret' },
+  inducks: { enabled: true, characterLanguage: 'it' },
   ranobedb: { enabled: true },
   kobo: { enabled: true, country: 'ca', language: 'fr' },
 };
 
 const SECRETS = ['google-secret', 'amazon-secret', 'hardcover-secret', 'comicvine-secret'];
 
-function buildProvider(key: MetadataProviderKey, config: ProviderConfigurations = CONFIG): MetadataProvider {
+function buildProvider(
+  key: MetadataProviderKey,
+  config: ProviderConfigurations = CONFIG,
+  recordLocalCall?: (signature: string) => void,
+): MetadataProvider {
   const providerConfig = { getConfig: () => Promise.resolve(config) } as unknown as ProviderConfigService;
   switch (key) {
     case MetadataProviderKey.GOOGLE:
@@ -74,6 +81,20 @@ function buildProvider(key: MetadataProviderKey, config: ProviderConfigurations 
       return new HardcoverProvider(new HardcoverClient(), providerConfig);
     case MetadataProviderKey.COMICVINE:
       return new ComicVineProvider(new ComicVineClient(), providerConfig, new ProviderThrottleTracker());
+    case MetadataProviderKey.INDUCKS:
+      return new InducksProvider(
+        {
+          searchIssues: vi.fn((input, lang, limit) => {
+            recordLocalCall?.(`inducks:search:${canonicalJson({ input, lang, limit })}`);
+            return Promise.resolve([]);
+          }),
+          findIssueByCode: vi.fn((code, lang) => {
+            recordLocalCall?.(`inducks:lookup:${canonicalJson({ code, lang })}`);
+            return Promise.resolve(null);
+          }),
+        } as unknown as InducksRepository,
+        providerConfig,
+      );
     case MetadataProviderKey.OPEN_LIBRARY:
       return new OpenLibraryProvider(providerConfig);
     case MetadataProviderKey.RANOBEDB:
@@ -249,6 +270,15 @@ const CASES: DeclarationCase[] = [
     fingerprint: {},
   },
   {
+    key: MetadataProviderKey.INDUCKS,
+    withIsbn: { title: 'Dune', seriesName: 'Dune Chronicles', seriesIndex: '1', titleIsExplicitQuery: false },
+    withoutIsbn: { title: 'Dune', seriesName: 'Dune Chronicles', seriesIndex: '1', titleIsExplicitQuery: false },
+    searchReads: ['seriesName', 'seriesIndex', 'titleIsExplicitQuery', 'maxCandidatesPerProvider'],
+    honoursMax: true,
+    lookup: LOOKUP_ID,
+    fingerprint: { characterLanguage: 'it' },
+  },
+  {
     key: MetadataProviderKey.OPEN_LIBRARY,
     withIsbn: ISBN_ONLY,
     withoutIsbn: TITLE_AUTHOR,
@@ -292,6 +322,7 @@ describe('provider cache declarations', () => {
         MetadataProviderKey.AUDIBLE,
         MetadataProviderKey.HARDCOVER,
         MetadataProviderKey.COMICVINE,
+        MetadataProviderKey.INDUCKS,
         MetadataProviderKey.OPEN_LIBRARY,
         MetadataProviderKey.RANOBEDB,
       ].sort(),
@@ -458,7 +489,7 @@ describe('provider egress ignores fields outside the cache key', () => {
 
   async function outgoing(key: MetadataProviderKey, params: MetadataSearchParams, op: 'search' | 'lookup'): Promise<string[]> {
     requestKeys.length = 0;
-    const provider = buildProvider(key);
+    const provider = buildProvider(key, CONFIG, (sig) => requestKeys.push(sig));
     try {
       if (op === 'search') await provider.search(params);
       // Numeric, so providers that validate the id shape still send their request.

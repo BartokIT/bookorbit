@@ -11,6 +11,7 @@ import { AmazonProvider } from './providers/amazon/amazon.provider';
 import { AudibleProvider } from './providers/audible/audible.provider';
 import { AudnexusProvider } from './providers/audnexus/audnexus.provider';
 import { ComicVineProvider } from './providers/comicvine/comicvine.provider';
+import { InducksProvider } from './providers/inducks/inducks.provider';
 import { GoodreadsProvider } from './providers/goodreads/goodreads.provider';
 import { GoogleProvider } from './providers/google/google.provider';
 import { HardcoverProvider } from './providers/hardcover/hardcover.provider';
@@ -36,6 +37,7 @@ const PROVIDER_CLASSES = [
   AudnexusProvider,
   LibroFmProvider,
   ComicVineProvider,
+  InducksProvider,
   RanobeDbProvider,
   KoboProvider,
 ];

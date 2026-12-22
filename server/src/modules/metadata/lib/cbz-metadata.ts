@@ -53,6 +53,7 @@ export interface ParsedCbzMetadata {
   ranobedbId: string | null;
   koboId: string | null;
   comicvineId: string | null;
+  inducksId: string | null;
   lubimyczytacId: string | null;
   aladinId: string | null;
   itunesId: string | null;
@@ -212,6 +213,7 @@ function parseComicInfoXml(xmlBuf: Buffer): ParsedCbzMetadata | null {
       ranobedbId: managedNotes.get('ranobedbId') ?? null,
       koboId: managedNotes.get('koboId') ?? providerIdsFromWeb.koboId ?? null,
       comicvineId,
+      inducksId: managedNotes.get('inducksId') ?? providerIdsFromWeb.inducksId ?? null,
       lubimyczytacId: managedNotes.get('lubimyczytacId') ?? null,
       aladinId: managedNotes.get('aladinId') ?? null,
       itunesId: null,
@@ -286,6 +288,7 @@ function parseComicBookInfoJson(comment: string): ParsedCbzMetadata | null {
       ranobedbId: null,
       koboId: null,
       comicvineId: null,
+      inducksId: null,
       lubimyczytacId: null,
       aladinId: null,
       itunesId: null,

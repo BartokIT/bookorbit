@@ -40,6 +40,7 @@ export interface ParsedBookData {
   ranobedbId?: string | null;
   koboId?: string | null;
   comicvineId?: string | null;
+  inducksId?: string | null;
   lubimyczytacId?: string | null;
   aladinId?: string | null;
   itunesId?: string | null;

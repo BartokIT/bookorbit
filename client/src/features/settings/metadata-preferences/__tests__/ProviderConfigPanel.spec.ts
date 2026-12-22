@@ -24,6 +24,7 @@ function makeConfig(overrides: Partial<ProviderConfigurations> = {}): ProviderCo
     audnexus: { enabled: false },
     librofm: { enabled: false },
     comicvine: { enabled: true, apiKey: 'comicvine-secret-key' },
+    inducks: { enabled: false, characterLanguage: 'it' },
     ranobedb: { enabled: false },
     kobo: { enabled: false, country: 'us', language: 'en' },
     ...overrides,

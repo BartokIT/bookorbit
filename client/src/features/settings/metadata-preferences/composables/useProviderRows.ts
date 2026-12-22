@@ -1,7 +1,15 @@
 import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { AMAZON_DOMAINS, AUDIBLE_DOMAINS, KOBO_COUNTRIES, KOBO_LANGUAGES, PROVIDER_FIELD_WIDTHS, type ProviderRowDef } from '../lib/provider-rows'
+import {
+  AMAZON_DOMAINS,
+  AUDIBLE_DOMAINS,
+  INDUCKS_CHARACTER_LANGUAGES,
+  KOBO_COUNTRIES,
+  KOBO_LANGUAGES,
+  PROVIDER_FIELD_WIDTHS,
+  type ProviderRowDef,
+} from '../lib/provider-rows'
 
 const { SELECT_WIDTH, WIDE_SELECT_WIDTH, SECRET_WIDTH } = PROVIDER_FIELD_WIDTHS
 
@@ -154,6 +162,22 @@ export function useProviderRows(): ComputedRef<ProviderRowDef[]> {
         isConfigured: (c) => !!c.comicvine.apiKey.trim(),
         blockedMessage: t('settings.metadata.providers.blocked.comicvine'),
       },
+    },
+    {
+      key: 'inducks',
+      label: 'Inducks',
+      group: 'comics',
+      hint: t('settings.metadata.providers.hints.inducks'),
+      fields: [
+        {
+          key: 'characterLanguage',
+          label: t('settings.metadata.providers.fields.characterLanguage'),
+          type: 'select',
+          options: INDUCKS_CHARACTER_LANGUAGES,
+          alwaysEditable: true,
+          widthClass: SELECT_WIDTH,
+        },
+      ],
     },
     { key: 'ranobedb', label: 'RanobeDB', group: 'comics', hint: t('settings.metadata.providers.hints.ranobedb'), fields: [] },
   ])

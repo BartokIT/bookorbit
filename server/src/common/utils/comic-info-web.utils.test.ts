@@ -15,6 +15,7 @@ describe('comic-info-web utils', () => {
     ['https://openlibrary.org/works/OL1W', { key: 'openLibraryId', id: 'OL1W' }],
     ['https://www.kobo.com/us/en/ebook/bone', { key: 'koboId', id: 'bone' }],
     ['https://comicvine.gamespot.com/bone-39/4000-140529/', { key: 'comicvineId', id: '140529' }],
+    ['https://inducks.org/issue.php?c=it/TL+3500', { key: 'inducksId', id: 'it/TL 3500' }],
   ])('names the record behind %s', (link, expected) => {
     expect(identifyComicInfoLink(link)).toEqual(expected);
   });

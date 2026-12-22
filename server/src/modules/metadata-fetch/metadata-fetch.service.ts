@@ -180,6 +180,7 @@ export class MetadataFetchService {
       [MetadataProviderKey.LIBROFM]: row.librofmId ?? undefined,
       [MetadataProviderKey.KOBO]: row.koboId ?? undefined,
       [MetadataProviderKey.COMICVINE]: row.comicvineId ?? undefined,
+      [MetadataProviderKey.INDUCKS]: row.inducksId ?? undefined,
       [MetadataProviderKey.RANOBEDB]: row.ranobedbId ?? undefined,
       [MetadataProviderKey.LUBIMYCZYTAC]: row.lubimyczytacId ?? undefined,
       [MetadataProviderKey.ALADIN]: row.aladinId ?? undefined,

@@ -29,9 +29,11 @@ import { HardcoverClient } from './providers/hardcover/hardcover.client';
 import { HardcoverProvider } from './providers/hardcover/hardcover.provider';
 import { ComicVineClient } from './providers/comicvine/comicvine.client';
 import { ComicVineProvider } from './providers/comicvine/comicvine.provider';
+import { InducksProvider } from './providers/inducks/inducks.provider';
 import { KoboProvider } from './providers/kobo/kobo.provider';
 import { RanobeDbClient } from './providers/ranobedb/ranobedb.client';
 import { RanobeDbProvider } from './providers/ranobedb/ranobedb.provider';
+import { InducksModule } from '../inducks/inducks.module';
 
 const PROVIDER_CLASSES = [
   GoogleProvider,
@@ -44,12 +46,13 @@ const PROVIDER_CLASSES = [
   LibroFmProvider,
   HardcoverProvider,
   ComicVineProvider,
+  InducksProvider,
   RanobeDbProvider,
   KoboProvider,
 ];
 
 @Module({
-  imports: [AppSettingsModule, MetadataPreferencesModule, MetadataCacheModule, MetadataHttpProviderModule],
+  imports: [AppSettingsModule, MetadataPreferencesModule, MetadataCacheModule, MetadataHttpProviderModule, InducksModule],
   providers: [
     ...PROVIDER_CLASSES,
     {

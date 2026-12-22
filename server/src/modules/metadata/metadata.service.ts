@@ -1457,6 +1457,7 @@ export class MetadataService {
       ranobedbId: boundProviderId('ranobedbId', data.ranobedbId),
       koboId: boundProviderId('koboId', data.koboId),
       comicvineId: boundProviderId('comicvineId', data.comicvineId),
+      inducksId: boundProviderId('inducksId', data.inducksId),
       lubimyczytacId: boundProviderId('lubimyczytacId', data.lubimyczytacId),
       aladinId: boundProviderId('aladinId', data.aladinId),
       itunesId: boundProviderId('itunesId', data.itunesId),
@@ -1508,6 +1509,7 @@ export class MetadataService {
     if (filtered.ranobedbId !== undefined) scalarFields.ranobedbId = filtered.ranobedbId;
     if (filtered.koboId !== undefined) scalarFields.koboId = filtered.koboId;
     if (filtered.comicvineId !== undefined) scalarFields.comicvineId = filtered.comicvineId;
+    if (filtered.inducksId !== undefined) scalarFields.inducksId = filtered.inducksId;
     if (filtered.lubimyczytacId !== undefined) scalarFields.lubimyczytacId = filtered.lubimyczytacId;
     if (filtered.aladinId !== undefined) scalarFields.aladinId = filtered.aladinId;
     if (filtered.itunesId !== undefined) scalarFields.itunesId = filtered.itunesId;

@@ -34,6 +34,7 @@ export interface PdfParsed {
   hardcoverId: string | null;
   hardcoverEditionId: string | null;
   openLibraryId: string | null;
+  inducksId: string | null;
   ranobedbId: string | null;
   koboId: string | null;
   lubimyczytacId: string | null;
@@ -176,6 +177,7 @@ export async function parsePdfBuffer(absolutePath: string, buf: Buffer, options:
     hardcoverId: xmp?.hardcoverId ?? null,
     hardcoverEditionId: xmp?.hardcoverEditionId ?? null,
     openLibraryId: xmp?.openLibraryId ?? null,
+    inducksId: xmp?.inducksId ?? null,
     ranobedbId: xmp?.ranobedbId ?? null,
     koboId: xmp?.koboId ?? null,
     lubimyczytacId: xmp?.lubimyczytacId ?? null,

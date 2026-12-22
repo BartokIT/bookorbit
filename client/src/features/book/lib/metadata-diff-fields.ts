@@ -35,6 +35,7 @@ export type ProviderIdPatchField =
   | 'librofmId'
   | 'koboId'
   | 'comicvineId'
+  | 'inducksId'
   | 'ranobedbId'
   | 'lubimyczytacId'
   | 'aladinId'
@@ -137,6 +138,7 @@ export const PROVIDER_ID_FIELD: Record<KnownMetadataProviderKey, ProviderIdPatch
   audnexus: 'audibleId',
   librofm: 'librofmId',
   comicvine: 'comicvineId',
+  inducks: 'inducksId',
   ranobedb: 'ranobedbId',
   kobo: 'koboId',
   lubimyczytac: 'lubimyczytacId',

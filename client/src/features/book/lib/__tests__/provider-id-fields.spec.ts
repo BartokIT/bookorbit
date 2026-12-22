@@ -20,6 +20,7 @@ describe('provider ID fields', () => {
       'librofmId',
       'koboId',
       'comicvineId',
+      'inducksId',
       'ranobedbId',
       'lubimyczytacId',
       'aladinId',

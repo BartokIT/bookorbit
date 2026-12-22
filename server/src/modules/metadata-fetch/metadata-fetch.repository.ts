@@ -26,6 +26,7 @@ export interface StoredProviderIdsRow {
   librofmId: string | null;
   koboId: string | null;
   comicvineId: string | null;
+  inducksId: string | null;
   ranobedbId: string | null;
   lubimyczytacId: string | null;
   aladinId: string | null;
@@ -57,6 +58,7 @@ export class MetadataFetchRepository {
         librofmId: bookMetadata.librofmId,
         koboId: bookMetadata.koboId,
         comicvineId: bookMetadata.comicvineId,
+        inducksId: bookMetadata.inducksId,
         ranobedbId: bookMetadata.ranobedbId,
         lubimyczytacId: bookMetadata.lubimyczytacId,
         aladinId: bookMetadata.aladinId,

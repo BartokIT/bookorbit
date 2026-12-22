@@ -54,6 +54,7 @@ import { SmartScopeModule } from './modules/smart-scope/smart-scope.module';
 import { OpdsModule } from './modules/opds/opds.module';
 import { PathModule } from './modules/path/path.module';
 import { MetadataFetchModule } from './modules/metadata-fetch/metadata-fetch.module';
+import { InducksModule } from './modules/inducks/inducks.module';
 import { MetadataPreferencesModule } from './modules/metadata-preferences/metadata-preferences.module';
 import { MetadataHttpProviderModule } from './modules/metadata-http-provider/metadata-http-provider.module';
 import { MetadataModule } from './modules/metadata/metadata.module';
@@ -190,6 +191,7 @@ import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
     NarratorModule,
     UploadModule,
     MetadataFetchModule,
+    InducksModule,
     MetadataPreferencesModule,
     MetadataHttpProviderModule,
     CustomMetadataModule,

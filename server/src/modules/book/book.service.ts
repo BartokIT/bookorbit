@@ -478,6 +478,7 @@ export class BookService {
     librofmId?: string | null;
     koboId?: string | null;
     comicvineId?: string | null;
+    inducksId?: string | null;
     ranobedbId?: string | null;
     lubimyczytacId?: string | null;
     aladinId?: string | null;
@@ -493,6 +494,7 @@ export class BookService {
     if (meta.librofmId) providerIds[MetadataProviderKey.LIBROFM] = meta.librofmId;
     if (meta.koboId) providerIds[MetadataProviderKey.KOBO] = meta.koboId;
     if (meta.comicvineId) providerIds[MetadataProviderKey.COMICVINE] = meta.comicvineId;
+    if (meta.inducksId) providerIds[MetadataProviderKey.INDUCKS] = meta.inducksId;
     if (meta.ranobedbId) providerIds[MetadataProviderKey.RANOBEDB] = meta.ranobedbId;
     if (meta.lubimyczytacId) providerIds[MetadataProviderKey.LUBIMYCZYTAC] = meta.lubimyczytacId;
     if (meta.aladinId) providerIds[MetadataProviderKey.ALADIN] = meta.aladinId;
@@ -513,6 +515,7 @@ export class BookService {
       | 'librofmId'
       | 'koboId'
       | 'comicvineId'
+      | 'inducksId'
       | 'ranobedbId'
       | 'lubimyczytacId'
       | 'aladinId'
@@ -532,6 +535,7 @@ export class BookService {
     if (providerIds[MetadataProviderKey.LIBROFM]) dto.librofmId = providerIds[MetadataProviderKey.LIBROFM];
     if (providerIds[MetadataProviderKey.KOBO]) dto.koboId = providerIds[MetadataProviderKey.KOBO];
     if (providerIds[MetadataProviderKey.COMICVINE]) dto.comicvineId = providerIds[MetadataProviderKey.COMICVINE];
+    if (providerIds[MetadataProviderKey.INDUCKS]) dto.inducksId = providerIds[MetadataProviderKey.INDUCKS];
     if (providerIds[MetadataProviderKey.RANOBEDB]) dto.ranobedbId = providerIds[MetadataProviderKey.RANOBEDB];
     if (providerIds[MetadataProviderKey.LUBIMYCZYTAC]) dto.lubimyczytacId = providerIds[MetadataProviderKey.LUBIMYCZYTAC];
     if (providerIds[MetadataProviderKey.ALADIN]) dto.aladinId = providerIds[MetadataProviderKey.ALADIN];
@@ -2372,6 +2376,7 @@ export class BookService {
     if (dto.librofmId !== undefined) scalarFields.librofmId = dto.librofmId ?? null;
     if (dto.koboId !== undefined) scalarFields.koboId = dto.koboId ?? null;
     if (dto.comicvineId !== undefined) scalarFields.comicvineId = dto.comicvineId ?? null;
+    if (dto.inducksId !== undefined) scalarFields.inducksId = dto.inducksId ?? null;
     if (dto.ranobedbId !== undefined) scalarFields.ranobedbId = dto.ranobedbId ?? null;
     if (dto.lubimyczytacId !== undefined) scalarFields.lubimyczytacId = dto.lubimyczytacId ?? null;
     if (dto.aladinId !== undefined) scalarFields.aladinId = dto.aladinId ?? null;
@@ -4132,6 +4137,7 @@ export class BookService {
         [MetadataProviderKey.LIBROFM]: meta?.librofmId ?? null,
         [MetadataProviderKey.KOBO]: meta?.koboId ?? null,
         [MetadataProviderKey.COMICVINE]: meta?.comicvineId ?? null,
+        [MetadataProviderKey.INDUCKS]: meta?.inducksId ?? null,
         [MetadataProviderKey.RANOBEDB]: meta?.ranobedbId ?? null,
         [MetadataProviderKey.LUBIMYCZYTAC]: meta?.lubimyczytacId ?? null,
         [MetadataProviderKey.ALADIN]: meta?.aladinId ?? null,
@@ -4530,6 +4536,7 @@ export class BookService {
           openLibraryId: parsed.openLibraryId,
           itunesId: parsed.itunesId,
           koboId: parsed.koboId,
+          inducksId: parsed.inducksId,
           ranobedbId: parsed.ranobedbId,
           lubimyczytacId: parsed.lubimyczytacId,
           aladinId: parsed.aladinId,
@@ -4565,6 +4572,7 @@ export class BookService {
           openLibraryId: parsed.openLibraryId,
           itunesId: parsed.itunesId,
           koboId: parsed.koboId,
+          inducksId: parsed.inducksId,
           ranobedbId: parsed.ranobedbId,
           lubimyczytacId: parsed.lubimyczytacId,
           aladinId: parsed.aladinId,
@@ -4619,6 +4627,7 @@ export class BookService {
           openLibraryId: parsed.openLibraryId,
           itunesId: parsed.itunesId,
           koboId: parsed.koboId,
+          inducksId: parsed.inducksId,
           ranobedbId: parsed.ranobedbId,
           lubimyczytacId: parsed.lubimyczytacId,
           aladinId: parsed.aladinId,

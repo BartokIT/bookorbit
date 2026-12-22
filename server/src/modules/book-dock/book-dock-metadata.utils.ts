@@ -40,6 +40,7 @@ const PASSTHROUGH_FIELDS = [
   'librofmId',
   'koboId',
   'comicvineId',
+  'inducksId',
   'ranobedbId',
   'lubimyczytacId',
   'aladinId',

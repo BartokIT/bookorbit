@@ -482,15 +482,26 @@ describe('FileWriteService', () => {
     }
 
     it.each(['cbz', 'cb7'])('leaves an empty one out of a %s write until BookOrbit has written it there', async (format) => {
-      const { mask, fileWriteRepo } = await maskFor(format, { pageCount: null, rating: null, isbn13: null, tags: [], comicvineId: '' }, ['rating']);
+      const { mask, fileWriteRepo } = await maskFor(
+        format,
+        { pageCount: null, rating: null, isbn13: null, tags: [], comicvineId: '', inducksId: '' },
+        ['rating'],
+      );
 
-      expect(fileWriteRepo.findFieldsEverWritten).toHaveBeenCalledWith(9, ['pageCount', 'rating', 'isbn13', 'tags', 'comicvineId']);
+      expect(fileWriteRepo.findFieldsEverWritten).toHaveBeenCalledWith(9, ['pageCount', 'rating', 'isbn13', 'tags', 'comicvineId', 'inducksId']);
       expect([mask.has('pageCount'), mask.has('rating'), mask.has('isbn13'), mask.has('tags')]).toEqual([false, true, false, false]);
       expect(mask.has('publisher')).toBe(true);
     });
 
     it('writes a value BookOrbit holds without asking what was written before', async () => {
-      const { mask, fileWriteRepo } = await maskFor('cbz', { pageCount: 24, rating: 4, isbn13: '9781888963144', tags: ['dream'], comicvineId: '7' });
+      const { mask, fileWriteRepo } = await maskFor('cbz', {
+        pageCount: 24,
+        rating: 4,
+        isbn13: '9781888963144',
+        tags: ['dream'],
+        comicvineId: '7',
+        inducksId: 'it/TL 3500',
+      });
 
       expect(fileWriteRepo.findFieldsEverWritten).not.toHaveBeenCalled();
       expect(mask.has('pageCount')).toBe(true);

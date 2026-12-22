@@ -168,6 +168,7 @@ export interface MetadataPatch {
   librofmId?: string | null
   koboId?: string | null
   comicvineId?: string | null
+  inducksId?: string | null
   ranobedbId?: string | null
   lubimyczytacId?: string | null
   aladinId?: string | null

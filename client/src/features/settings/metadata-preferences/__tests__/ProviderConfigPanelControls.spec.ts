@@ -23,6 +23,7 @@ function makeConfig(overrides: Partial<ProviderConfigurations> = {}): ProviderCo
     audnexus: { enabled: false },
     librofm: { enabled: false },
     comicvine: { enabled: false, apiKey: '' },
+    inducks: { enabled: false, characterLanguage: 'it' },
     ranobedb: { enabled: false },
     kobo: { enabled: false, country: 'us', language: 'en' },
     ...overrides,
@@ -44,6 +45,7 @@ function makeStatuses(): ProviderStatus[] {
     configured('audnexus', false),
     configured('librofm', false),
     configured('comicvine', false, false),
+    configured('inducks', false),
     configured('ranobedb', false),
     configured('kobo', false),
   ]
@@ -129,7 +131,7 @@ describe('ProviderConfigPanel browsing', () => {
 
     const clear = wrapper.findAll('button').find((candidate) => candidate.text() === 'Clear filters')
     await clear?.trigger('click')
-    expect(wrapper.findAll('[role="switch"]')).toHaveLength(12)
+    expect(wrapper.findAll('[role="switch"]')).toHaveLength(13)
     wrapper.unmount()
   })
 })

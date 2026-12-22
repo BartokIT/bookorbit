@@ -210,6 +210,7 @@ type NormalizedFinalizeMetadata = {
   librofmId: string | null;
   koboId: string | null;
   comicvineId: string | null;
+  inducksId: string | null;
   ranobedbId: string | null;
   lubimyczytacId: string | null;
   aladinId: string | null;
@@ -2117,6 +2118,7 @@ export class BookDockFinalizeService implements OnModuleInit, OnApplicationBoots
       librofmId: meta.librofmId,
       koboId: meta.koboId,
       comicvineId: meta.comicvineId,
+      inducksId: meta.inducksId,
       ranobedbId: meta.ranobedbId,
       lubimyczytacId: meta.lubimyczytacId,
       aladinId: meta.aladinId,
@@ -2423,6 +2425,7 @@ function normalizeFinalizeMetadata(meta: BookDockMetadata | null | undefined): N
     librofmId: normalizeText(normalizedMeta?.librofmId, 50),
     koboId: normalizeText(normalizedMeta?.koboId, 255),
     comicvineId: normalizeText(normalizedMeta?.comicvineId, 50),
+    inducksId: normalizeText(normalizedMeta?.inducksId, 50),
     ranobedbId: normalizeText(normalizedMeta?.ranobedbId, 50),
     lubimyczytacId: normalizeText(normalizedMeta?.lubimyczytacId, 512),
     aladinId: normalizeText(normalizedMeta?.aladinId, 20),

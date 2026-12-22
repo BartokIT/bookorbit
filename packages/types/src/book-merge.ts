@@ -95,6 +95,7 @@ export const BOOK_MERGE_FIELDS = [
   "librofmId",
   "koboId",
   "comicvineId",
+  "inducksId",
   "ranobedbId",
   "lubimyczytacId",
   "aladinId",

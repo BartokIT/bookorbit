@@ -124,6 +124,47 @@ export interface ComicVineProviderConfig {
   apiKey: string;
 }
 
+export const INDUCKS_CHARACTER_LANGUAGES = [
+  "it",
+  "en",
+  "fr",
+  "de",
+  "es",
+  "pt",
+  "pt-br",
+  "nl",
+  "da",
+  "sv",
+  "no",
+  "fi",
+  "pl",
+  "el",
+  "cs",
+  "ru",
+  "ja",
+  "zh-hans",
+] as const;
+
+export type InducksCharacterLanguage = (typeof INDUCKS_CHARACTER_LANGUAGES)[number];
+
+export interface InducksProviderConfig {
+  enabled: boolean;
+  characterLanguage: string;
+}
+
+export type InducksSyncStateStatus = "idle" | "syncing" | "ready" | "error";
+
+export interface InducksSyncStatus {
+  status: InducksSyncStateStatus;
+  lastSyncedAt: string | null;
+  sourceLastModified: string | null;
+  publicationCount: number;
+  issueCount: number;
+  characterCount: number;
+  durationMs: number | null;
+  lastError: string | null;
+}
+
 export interface KoboProviderConfig {
   enabled: boolean;
   country: string;
@@ -141,6 +182,7 @@ export interface ProviderConfigurations {
   audnexus: AudnexusProviderConfig;
   librofm: SimpleProviderConfig;
   comicvine: ComicVineProviderConfig;
+  inducks: InducksProviderConfig;
   ranobedb: SimpleProviderConfig;
   kobo: KoboProviderConfig;
 }
@@ -325,6 +367,18 @@ export const METADATA_PROVIDER_SUPPORTED_FIELDS: Record<BuiltInMetadataProviderK
     "abridged",
   ],
   [MetadataProviderKey.COMICVINE]: ["title", "description", "cover", "authors", "publisher", "publishedYear", "seriesName", "seriesIndex"],
+  [MetadataProviderKey.INDUCKS]: [
+    "title",
+    "description",
+    "cover",
+    "authors",
+    "publisher",
+    "publishedYear",
+    "language",
+    "pageCount",
+    "seriesName",
+    "seriesIndex",
+  ],
   [MetadataProviderKey.RANOBEDB]: [
     "title",
     "subtitle",

@@ -36,6 +36,7 @@ export interface ParsedOpf {
   hardcoverId: string | null;
   hardcoverEditionId: string | null;
   openLibraryId: string | null;
+  inducksId: string | null;
   ranobedbId: string | null;
   koboId: string | null;
   lubimyczytacId: string | null;
@@ -455,6 +456,7 @@ export function parseOpf(xml: string): ParsedOpf {
     hardcoverId: pickOpfIdentifier(identifiers, 'hardcoverId'),
     hardcoverEditionId: pickOpfIdentifier(identifiers, 'hardcoverEditionId'),
     openLibraryId: pickOpfIdentifier(identifiers, 'openLibraryId'),
+    inducksId: pickOpfIdentifier(identifiers, 'inducksId'),
     ranobedbId: pickOpfIdentifier(identifiers, 'ranobedbId'),
     koboId: pickOpfIdentifier(identifiers, 'koboId'),
     lubimyczytacId: pickOpfIdentifier(identifiers, 'lubimyczytacId'),

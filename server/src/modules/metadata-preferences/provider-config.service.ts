@@ -1,8 +1,9 @@
-import { BadRequestException, Inject, Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
+import { BadRequestException, forwardRef, Inject, Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { eq, isNotNull, sql } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   BUILT_IN_METADATA_PROVIDER_LABELS,
+  INDUCKS_CHARACTER_LANGUAGES,
   MetadataProviderKey,
   MOVED_METADATA_PROVIDERS,
   type MovedMetadataProviderKey,
@@ -17,6 +18,7 @@ import { sanitizeLogValue } from '../../common/utils/log-sanitize.utils';
 import { amazonOrigin, normalizeAmazonDomain, normalizeAudibleDomain } from '../../common/utils/metadata-provider-hosts.utils';
 import { DB } from '../../db';
 import * as schema from '../../db/schema';
+import { INDUCKS_ISV_DUMP_URL, InducksSyncService } from '../inducks/inducks-sync.service';
 import { MetadataHttpProviderCatalog } from '../metadata-http-provider/metadata-http-provider.catalog';
 import { MetadataPreferencesService } from './metadata-preferences.service';
 
@@ -31,6 +33,7 @@ const HARDCOVER_GRAPHQL_URL = 'https://api.hardcover.app/v1/graphql';
 const HARDCOVER_TEST_QUERY = 'query { me { username } }';
 const AMAZON_TEST_QUERY = 'books';
 const PROVIDER_TEST_TIMEOUT_MS = 10_000;
+const INDUCKS_LANGUAGE_SET = new Set<string>(INDUCKS_CHARACTER_LANGUAGES);
 const DEFAULT_CONFIG: ProviderConfigurations = {
   google: { enabled: false, apiKey: '' },
   amazon: { enabled: true, domain: 'amazon.com', cookie: '' },
@@ -42,6 +45,7 @@ const DEFAULT_CONFIG: ProviderConfigurations = {
   audnexus: { enabled: false },
   librofm: { enabled: false },
   comicvine: { enabled: false, apiKey: '' },
+  inducks: { enabled: false, characterLanguage: 'it' },
   ranobedb: { enabled: false },
   kobo: { enabled: false, country: 'us', language: 'en' },
 };
@@ -116,6 +120,14 @@ function mergeComicVineConfig(base: ProviderConfigurations['comicvine'], value: 
   };
 }
 
+function mergeInducksConfig(base: ProviderConfigurations['inducks'], value: unknown): ProviderConfigurations['inducks'] {
+  const next = asObject(value);
+  return {
+    enabled: asBoolean(next.enabled, base.enabled),
+    characterLanguage: asString(next.characterLanguage, base.characterLanguage),
+  };
+}
+
 function mergeKoboConfig(base: ProviderConfigurations['kobo'], value: unknown): ProviderConfigurations['kobo'] {
   const next = asObject(value);
   return {
@@ -159,6 +171,7 @@ export class ProviderConfigService implements OnModuleInit {
     @Inject(DB) private readonly db: Db,
     @Optional() private readonly httpProviders?: MetadataHttpProviderCatalog,
     @Optional() private readonly preferences?: MetadataPreferencesService,
+    @Optional() @Inject(forwardRef(() => InducksSyncService)) private readonly inducksSync?: InducksSyncService,
   ) {}
 
   /**
@@ -205,6 +218,7 @@ export class ProviderConfigService implements OnModuleInit {
       audnexus: { ...DEFAULT_CONFIG.audnexus },
       librofm: { ...DEFAULT_CONFIG.librofm },
       comicvine: { ...DEFAULT_CONFIG.comicvine },
+      inducks: { ...DEFAULT_CONFIG.inducks },
       ranobedb: { ...DEFAULT_CONFIG.ranobedb },
       kobo: { ...DEFAULT_CONFIG.kobo },
     };
@@ -223,6 +237,7 @@ export class ProviderConfigService implements OnModuleInit {
       audnexus: mergeSimpleConfig(base.audnexus, next.audnexus),
       librofm: mergeSimpleConfig(base.librofm, next.librofm),
       comicvine: mergeComicVineConfig(base.comicvine, next.comicvine),
+      inducks: mergeInducksConfig(base.inducks, next.inducks),
       ranobedb: mergeSimpleConfig(base.ranobedb, next.ranobedb),
       kobo: mergeKoboConfig(base.kobo, next.kobo),
     };
@@ -290,6 +305,10 @@ export class ProviderConfigService implements OnModuleInit {
         ...config.comicvine,
         apiKey: config.comicvine.apiKey.trim(),
       },
+      inducks: {
+        ...config.inducks,
+        characterLanguage: this.normalizeInducksCharacterLanguage(config.inducks.characterLanguage),
+      },
       kobo: {
         ...config.kobo,
         country: this.normalizeKoboPathSegment(config.kobo.country, DEFAULT_CONFIG.kobo.country),
@@ -318,6 +337,11 @@ export class ProviderConfigService implements OnModuleInit {
     const suffix = normalizeAudibleDomain(normalized);
     if (normalized === suffix || normalized === `audible.${suffix}`) return normalized;
     return DEFAULT_CONFIG.audible.domain;
+  }
+
+  private normalizeInducksCharacterLanguage(value: string): string {
+    const normalized = value.trim().toLowerCase();
+    return INDUCKS_LANGUAGE_SET.has(normalized) ? normalized : DEFAULT_CONFIG.inducks.characterLanguage;
   }
 
   private normalizeKoboPathSegment(value: string, fallback: string): string {
@@ -365,7 +389,8 @@ export class ProviderConfigService implements OnModuleInit {
 
   async updateConfig(patch: ProviderConfigPatch): Promise<ProviderConfigurations> {
     const startedAt = Date.now();
-    return this.db.transaction(async (tx) => {
+    let shouldTriggerInducksSync = false;
+    const saved = await this.db.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${PROVIDER_CONFIG_KEY})::bigint)`);
 
       const defaults = this.createDefaultConfig();
@@ -381,8 +406,13 @@ export class ProviderConfigService implements OnModuleInit {
         .insert(schema.appSettings)
         .values({ key: PROVIDER_CONFIG_KEY, value })
         .onConflictDoUpdate({ target: schema.appSettings.key, set: { value } });
+      shouldTriggerInducksSync = !current.inducks.enabled && next.inducks.enabled;
       return next;
     });
+    if (shouldTriggerInducksSync) {
+      void this.inducksSync?.ensureInitialSyncIfNeeded().catch(() => undefined);
+    }
+    return saved;
   }
 
   async getProviderStatuses(config?: ProviderConfigurations): Promise<ProviderStatus[]> {
@@ -452,6 +482,12 @@ export class ProviderConfigService implements OnModuleInit {
         enabled: cfg.comicvine.enabled,
         configured: !!this.getEnableRule('comicvine')?.canEnable(cfg),
         hint: !this.getEnableRule('comicvine')?.canEnable(cfg) ? this.getEnableRule('comicvine')?.setupHint : undefined,
+      },
+      {
+        key: MetadataProviderKey.INDUCKS,
+        label: PROVIDER_LABELS[MetadataProviderKey.INDUCKS],
+        enabled: cfg.inducks.enabled,
+        configured: true,
       },
       {
         key: MetadataProviderKey.RANOBEDB,
@@ -571,9 +607,45 @@ export class ProviderConfigService implements OnModuleInit {
         return this.testAmazonProvider(config.amazon);
       case MetadataProviderKey.HARDCOVER:
         return this.testHardcoverProvider(config.hardcover.apiKey);
+      case MetadataProviderKey.INDUCKS:
+        return this.testInducksProvider();
       default:
         throw new BadRequestException(`Provider test not supported for ${key}`);
     }
+  }
+
+  private async testInducksProvider(): Promise<ProviderConnectionTestResult> {
+    const syncStatus = await this.inducksSync?.getStatus();
+    if (syncStatus && syncStatus.status === 'ready' && syncStatus.issueCount > 0) {
+      return {
+        key: MetadataProviderKey.INDUCKS,
+        ok: true,
+        status: 'success',
+        message: `Local Inducks index ready (${syncStatus.publicationCount.toLocaleString()} publications, ${syncStatus.issueCount.toLocaleString()} issues).`,
+      };
+    }
+
+    const response = await fetch(INDUCKS_ISV_DUMP_URL, {
+      method: 'HEAD',
+      headers: { 'User-Agent': 'BookOrbit/inducks-sync' },
+      signal: AbortSignal.timeout(PROVIDER_TEST_TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      return {
+        key: MetadataProviderKey.INDUCKS,
+        ok: false,
+        status: 'fail',
+        message: `Inducks ISV dump check failed with HTTP ${response.status}.`,
+      };
+    }
+
+    return {
+      key: MetadataProviderKey.INDUCKS,
+      ok: true,
+      status: 'warning',
+      message: 'Inducks ISV dump is reachable. Run Sync now to build the local index.',
+    };
   }
 
   private async testAmazonProvider(config: ProviderConfigurations['amazon']): Promise<ProviderConnectionTestResult> {

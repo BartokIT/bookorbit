@@ -2908,10 +2908,19 @@
           "coverResolution": "Cover Resolution",
           "country": "Country",
           "language": "Language",
+          "characterLanguage": "Character names language",
           "ttbKey": "TTB Key"
         },
         "helpers": {
           "googleApiKey": "Google Books API key from Google Cloud."
+        },
+        "inducks": {
+          "syncNow": "Sync index now",
+          "syncing": "Syncing...",
+          "notSynced": "Local Inducks index has not been downloaded yet.",
+          "syncInProgress": "Downloading and indexing the daily Inducks dump...",
+          "syncFailed": "Last Inducks index sync failed.",
+          "ready": "Local index ready: {publications} publications, {issues} issues."
         },
         "hints": {
           "google": "Broad coverage from Google's book index. Google Books now requires an API key before this provider can be enabled.",
@@ -2925,6 +2934,7 @@
           "audnexus": "Community-driven audiobook metadata. No setup required.",
           "librofm": "DRM-free audiobook catalog metadata. Uses an undocumented Libro.fm endpoint and is disabled by default.",
           "comicvine": "Comic book metadata from ComicVine. A free API key is required from comicvine.gamespot.com.",
+          "inducks": "Disney comics metadata (Topolino and worldwide Disney publications) indexed locally from the daily Inducks ISV dump.",
           "ranobedb": "Japanese light novel metadata from RanobeDB. No setup required.",
           "lubimyczytac": "Polish book catalog (lubimyczytac.pl). Scrapes public book pages. No setup required.",
           "aladin": "Korean book metadata from Aladin (알라딘). A TTB Key from aladin.co.kr is required."
@@ -8862,6 +8872,7 @@
             "audible": "Audible ID",
             "librofm": "Libro.fm ISBN",
             "comicvine": "ComicVine ID",
+            "inducks": "Inducks ID",
             "ranobedb": "RanobeDB ID",
             "kobo": "Kobo ID",
             "lubimyczytac": "LubimyCzytac ID",

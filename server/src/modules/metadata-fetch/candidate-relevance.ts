@@ -3,6 +3,7 @@ import { MetadataProviderKey, type MetadataCandidate } from '@bookorbit/types';
 import { candidateHasNormalizedIsbn, normalizeMetadataIsbn } from './isbn-match';
 import { MetadataSearchParams } from './providers/metadata-search-params';
 import { scoreComicVineIssue } from './providers/comicvine/comicvine.matching';
+import { scoreInducksIssue } from './providers/inducks/inducks.matching';
 import { normalizeTitleText, scoreTitleMatch, shareSignificantToken } from '../../common/text-match/title-match';
 
 const DEFAULT_LIMIT = 5;
@@ -70,7 +71,12 @@ export function scoreCandidate(candidate: MetadataCandidate, params: MetadataSea
   let score = 0;
 
   const matchable = matchableTitle(candidate);
-  const comicScore = candidate.provider === MetadataProviderKey.COMICVINE ? scoreComicVineIssue(candidate, params) : null;
+  const comicScore =
+    candidate.provider === MetadataProviderKey.COMICVINE
+      ? scoreComicVineIssue(candidate, params)
+      : candidate.provider === MetadataProviderKey.INDUCKS
+        ? scoreInducksIssue(candidate, params)
+        : null;
   if (comicScore !== null) score = comicScore;
   else if (params.title && matchable) score = scoreTitleMatch(params.title, matchable);
 

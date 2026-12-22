@@ -103,6 +103,7 @@ type ProviderIdMetadata = Partial<
     | 'librofmId'
     | 'koboId'
     | 'comicvineId'
+    | 'inducksId'
     | 'ranobedbId'
     | 'lubimyczytacId'
     | 'aladinId',
@@ -124,6 +125,7 @@ function providerIdMetadata(data: ProviderIdMetadata): Partial<BookDockMetadata>
     'librofmId',
     'koboId',
     'comicvineId',
+    'inducksId',
     'ranobedbId',
     'lubimyczytacId',
     'aladinId',

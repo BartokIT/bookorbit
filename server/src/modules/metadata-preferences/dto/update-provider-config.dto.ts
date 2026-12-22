@@ -37,6 +37,11 @@ export class ComicVineProviderConfigDto {
   @IsOptional() @IsString() apiKey?: string;
 }
 
+export class InducksProviderConfigDto {
+  @IsOptional() @IsBoolean() enabled?: boolean;
+  @IsOptional() @IsString() characterLanguage?: string;
+}
+
 export class KoboProviderConfigDto {
   @IsOptional() @IsBoolean() enabled?: boolean;
   @IsOptional() @IsString() country?: string;
@@ -60,6 +65,7 @@ export class UpdateProviderConfigDto {
   @IsOptional() @ValidateNested() @Type(() => SimpleProviderConfigDto) audnexus?: SimpleProviderConfigDto;
   @IsOptional() @ValidateNested() @Type(() => SimpleProviderConfigDto) librofm?: SimpleProviderConfigDto;
   @IsOptional() @ValidateNested() @Type(() => ComicVineProviderConfigDto) comicvine?: ComicVineProviderConfigDto;
+  @IsOptional() @ValidateNested() @Type(() => InducksProviderConfigDto) inducks?: InducksProviderConfigDto;
   @IsOptional() @ValidateNested() @Type(() => SimpleProviderConfigDto) ranobedb?: SimpleProviderConfigDto;
   @IsOptional() @ValidateNested() @Type(() => KoboProviderConfigDto) kobo?: KoboProviderConfigDto;
   /** Moved out to its own provider. Still accepted so an older client's save is not rejected; ignored. */
