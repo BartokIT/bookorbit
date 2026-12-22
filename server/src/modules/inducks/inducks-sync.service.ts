@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { CronExpression } from '@nestjs/schedule';
 import { sql } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
@@ -13,7 +14,6 @@ import { SystemCron } from '../../common/decorators/system-cron.decorator';
 import { sanitizeLogValue } from '../../common/utils/log-sanitize.utils';
 import { DB } from '../../db';
 import * as schema from '../../db/schema';
-import { ProviderConfigService } from '../metadata-preferences/provider-config.service';
 import {
   buildPublicationSearchText,
   coverUrlPriority,
@@ -72,7 +72,7 @@ export class InducksSyncService {
   constructor(
     @Inject(DB) private readonly db: Db,
     private readonly repository: InducksRepository,
-    @Optional() private readonly providerConfig?: ProviderConfigService,
+    @Optional() private readonly moduleRef?: ModuleRef,
   ) {}
 
   getStatus(): Promise<InducksSyncStatus> {
@@ -107,8 +107,11 @@ export class InducksSyncService {
   /** Runs daily right after Inducks refreshes its ISV dump (~03:00-04:00 UTC). */
   @SystemCron(CronExpression.EVERY_DAY_AT_5AM)
   async scheduledSync(): Promise<void> {
-    if (!this.providerConfig) return;
-    const config = await this.providerConfig.getConfig();
+    if (!this.moduleRef) return;
+    const { ProviderConfigService } = await import('../metadata-preferences/provider-config.service');
+    const providerConfig = this.moduleRef.get(ProviderConfigService, { strict: false });
+    if (!providerConfig) return;
+    const config = await providerConfig.getConfig();
     if (!config.inducks.enabled) return;
     if (this.inFlight) return;
     await this.sync({ force: false });
